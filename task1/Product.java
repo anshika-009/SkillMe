@@ -12,11 +12,19 @@ public class Product{
     }
 
     public void increaseStock(int amount){
+        if(amount <= 0){
+            System.out.println("the quantity must be positive.");
+            return;
+        }
         this.stockQuantity += amount;    
         System.out.println("stock quantity for product id "+this.id+" incremented");
     }
 
     public void decreaseStock(int amount){
+        if(amount <= 0){
+            System.out.println("the quantity must be positive.");
+            return;
+        }
         int currentQuantity = this.stockQuantity;
         if(currentQuantity - amount >= 0){
             this.stockQuantity -= amount;

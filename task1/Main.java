@@ -6,7 +6,7 @@ public class Main{
     public static void main(String[] args) {
         while(true){
             System.out.println("Choose among the following options:");
-            System.out.println("1) Add product 2) List products 3) Increase stock 4) Decrease stock 5) Exit");
+            System.out.println("1) Add product 2) List products 3) Increase stock 4) Decrease stock 5) Exit 6) Low stock alert");
             int option = sc.nextInt();
             sc.nextLine();
             switch(option){
@@ -15,6 +15,12 @@ public class Main{
                 case 3: increaseStockForProduct();break;
                 case 4: decreaseStockForProduct();break;
                 case 5: System.out.println("exiting program!");return;
+                case 6:
+                    System.out.println("enter the threshold: ");
+                    int threshold = sc.nextInt();
+                    sc.nextLine();
+                    inventory.lowStockAlert(threshold);
+                    break;
                 default: System.out.println("invalid option!");
             }
         }
@@ -46,7 +52,7 @@ public class Main{
                 System.out.println("not added: price and quantity can't be negative.");
                 continue;
             }
-
+            
             Product product = new Product(id, name, price, stockQuantity);
             inventory.addProduct(product);
             System.out.println("product added.");
