@@ -22,7 +22,7 @@ public class Inventory{
         for(Product product: products){
             System.out.print(product.id+" ");
             System.out.print(product.name+" ");
-            System.out.print(product.price+" ");
+            System.out.print(String.format("%.2f", product.price)+" ");
             System.out.println(product.stockQuantity);
         }
     }
