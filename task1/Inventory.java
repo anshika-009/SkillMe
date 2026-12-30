@@ -26,4 +26,17 @@ public class Inventory{
             System.out.println(product.stockQuantity);
         }
     }
+
+    public void lowStockAlert(int threshold){
+        boolean found = false;
+        for(Product product: products){
+            if(product.stockQuantity < threshold){
+                System.out.println(product.id+" "+product.name+" "+product.stockQuantity);
+                found = true;
+            }
+        }
+        if(!found){
+            System.out.println("no products are low on stock.");
+        }
+    }
 }
